@@ -1,0 +1,83 @@
+{
+  "schema_version": 2,
+  "project": {
+    "name": "ReleaseReady",
+    "mode": "adopt",
+    "profile": "prototype",
+    "objective": "Define the project objective.",
+    "constraints": [],
+    "non_goals": [],
+    "trust_boundary": "local repository",
+    "created_at": "2026-12-29T17:47:14.300Z",
+    "updated_at": "2026-12-29T17:56:16.142Z"
+  },
+  "policy": {
+    "ponytail": "full",
+    "autonomy": "human-in-the-loop",
+    "learned_rule_promotion": "human-required",
+    "cleanup": "propose-only",
+    "traces": {
+      "storage": "local",
+      "commit_raw": false,
+      "redact_secrets": true
+    }
+  },
+  "lifecycle": {
+    "phase": "discovery",
+    "status": "ready",
+    "active_task": null,
+    "blocker": null,
+    "next_action": "Review the adoption report and confirm project invariants."
+  },
+  "commands": {
+    "test": {
+      "command": "npm test",
+      "status": "unverified",
+      "source": "package.json"
+    }
+  },
+  "workflow": null,
+  "artifacts": [],
+  "assumptions": [],
+  "invariants": [],
+  "decisions": [],
+  "knowledge": [],
+  "tasks": [],
+  "learning_proposals": [],
+  "cleanup_proposals": [],
+  "controls": [],
+  "attempts": [],
+  "authorizations": [],
+  "experiments": [],
+  "incidents": [],
+  "discovery": {
+    "files": 56,
+    "languages": [
+      "javascript/typescript"
+    ],
+    "extensions": {
+      ".css": 1,
+      ".gitignore": 1,
+      ".json": 4,
+      ".md": 2,
+      ".mjs": 2,
+      ".ts": 17,
+      ".tsx": 29
+    },
+    "commands": {
+      "test": {
+        "command": "npm test",
+        "status": "unverified",
+        "source": "package.json"
+      }
+    },
+    "legacy_genesis": false,
+    "revision": {
+      "commit": "4ad0e51bd39077e88d5b4c3458807593783412e6",
+      "dirty": true,
+      "source_hash": "bd2bfdb42211655efe0af7b695665958f7712777e30475198f88d420fd3fbc1a"
+    }
+  },
+  "checkpoint": null,
+  "legacy": null
+}

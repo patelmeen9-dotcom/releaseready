@@ -1,77 +1,85 @@
 @import "tailwindcss";
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+  --font-sans: var(--font-sans-stack);
+}
+
 :root {
   color-scheme: light;
+  --radius: 0.5rem;
+  --background: #f5f6f8;
+  --foreground: #172033;
+  --card: #ffffff;
+  --card-foreground: #172033;
+  --popover: #ffffff;
+  --popover-foreground: #172033;
+  --primary: #3730a3;
+  --primary-foreground: #ffffff;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #334155;
+  --muted: #f1f5f9;
+  --muted-foreground: #647084;
+  --accent: #eef0ff;
+  --accent-foreground: #3730a3;
+  --destructive: #e11d48;
+  --border: #e7eaf0;
+  --input: #e7eaf0;
+  --ring: #6366f1;
   --canvas: #f5f6f8;
   --surface: #ffffff;
   --ink: #172033;
-  --muted: #647084;
+  --muted-ink: #647084;
   --line: #e7eaf0;
-  --accent: #3730a3;
   --accent-soft: #eef0ff;
+  --font-sans-stack: var(--font-geist), "Inter", "Aptos", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  min-height: 100%;
-}
-
+* { box-sizing: border-box; }
+html, body { min-height: 100%; }
 body {
   margin: 0;
   background: var(--canvas);
   color: var(--ink);
-  font-family: "Aptos", "Segoe UI Variable", "Segoe UI", sans-serif;
-  font-size: 14px;
+  font-family: var(--font-sans-stack);
+  font-size: 0.875rem;
   -webkit-font-smoothing: antialiased;
 }
+button, input, select, textarea { font: inherit; }
+::selection { background: #dfe3ff; color: #24215f; }
 
-button,
-input,
-select,
-textarea {
-  font: inherit;
-}
-
-::selection {
-  background: #dfe3ff;
-  color: #24215f;
-}
-
-.sidebar-scroll::-webkit-scrollbar,
-.content-scroll::-webkit-scrollbar {
-  width: 6px;
-}
-
-.sidebar-scroll::-webkit-scrollbar-thumb,
-.content-scroll::-webkit-scrollbar-thumb {
-  border-radius: 999px;
-  background: #cbd1dc;
-}
-
-.table-scroll {
-  overflow-x: auto;
-}
-
-.table-scroll table {
-  min-width: 720px;
-}
-
-.animate-in {
-  animation: rise-in 360ms ease both;
-}
-
-@keyframes rise-in {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
-}
+.sidebar-scroll::-webkit-scrollbar, .content-scroll::-webkit-scrollbar { width: 6px; }
+.sidebar-scroll::-webkit-scrollbar-thumb, .content-scroll::-webkit-scrollbar-thumb { border-radius: 999px; background: #cbd1dc; }
+.table-scroll { overflow-x: auto; }
+.table-scroll table { min-width: 720px; }
+/* Compact density (Settings → Preferences): tighter table rows, persisted via settings.compactTables */
+.density-compact .table-scroll td { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.density-compact .table-scroll th { padding-top: 0.45rem; padding-bottom: 0.45rem; }
+.animate-in { animation: rise-in 360ms ease both; }
+@keyframes rise-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse-soft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+.loading-pulse { animation: pulse-soft 1.4s ease-in-out infinite; }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

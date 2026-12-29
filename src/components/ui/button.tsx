@@ -8,30 +8,22 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-indigo-700 text-white shadow-sm hover:bg-indigo-800",
+        default: "bg-primary text-primary-foreground shadow-sm hover:bg-indigo-800",
         secondary: "border border-slate-200 bg-white text-slate-700 shadow-sm hover:bg-slate-50",
         ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
         subtle: "bg-indigo-50 text-indigo-700 hover:bg-indigo-100",
         danger: "bg-rose-600 text-white shadow-sm hover:bg-rose-700",
       },
-      size: {
-        default: "h-9 px-3.5",
-        sm: "h-8 px-3 text-xs",
-        icon: "size-9 p-0",
-      },
+      size: { default: "h-9 px-3.5", sm: "h-8 px-3 text-xs", icon: "size-9 p-0" },
     },
-    defaultVariants: {
-      variant: "default",
-      size: "default",
-    },
+    defaultVariants: { variant: "default", size: "default" },
   },
 );
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
-  VariantProps<typeof buttonVariants> & { asChild?: boolean };
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & VariantProps<typeof buttonVariants> & { asChild?: boolean };
 
 export function Button({ className, variant, size, asChild = false, ...props }: ButtonProps) {
   const Component = asChild ? Slot : "button";
-
   return <Component className={cn(buttonVariants({ variant, size }), className)} {...props} />;
 }
+export { buttonVariants };

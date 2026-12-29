@@ -1,31 +1,41 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
-const tones: Record<string, string> = {
-  active: "bg-emerald-50 text-emerald-700",
-  approved: "bg-emerald-50 text-emerald-700",
-  passed: "bg-emerald-50 text-emerald-700",
-  complete: "bg-emerald-50 text-emerald-700",
-  "on track": "bg-emerald-50 text-emerald-700",
-  "in review": "bg-indigo-50 text-indigo-700",
-  "in progress": "bg-indigo-50 text-indigo-700",
-  "uat in progress": "bg-sky-50 text-sky-700",
-  "impact assessment": "bg-amber-50 text-amber-800",
-  "needs review": "bg-amber-50 text-amber-800",
-  planning: "bg-sky-50 text-sky-700",
-  medium: "bg-amber-50 text-amber-800",
-  high: "bg-rose-50 text-rose-700",
-  critical: "bg-rose-50 text-rose-700",
-  "at risk": "bg-rose-50 text-rose-700",
-  failed: "bg-rose-50 text-rose-700",
-  blocked: "bg-rose-50 text-rose-700",
-  low: "bg-slate-100 text-slate-600",
-  draft: "bg-slate-100 text-slate-600",
-  "on hold": "bg-slate-100 text-slate-600",
-  "not run": "bg-slate-100 text-slate-600",
+export type BadgeTone = "emerald" | "indigo" | "sky" | "amber" | "rose" | "slate" | "violet";
+
+const toneClasses: Record<BadgeTone, string> = {
+  emerald: "bg-emerald-50 text-emerald-700",
+  indigo: "bg-indigo-50 text-indigo-700",
+  sky: "bg-sky-50 text-sky-700",
+  amber: "bg-amber-50 text-amber-800",
+  rose: "bg-rose-50 text-rose-700",
+  slate: "bg-slate-100 text-slate-600",
+  violet: "bg-violet-50 text-violet-700",
 };
 
-export function StatusBadge({ children, className }: { children: ReactNode; className?: string }) {
-  const key = String(children).toLowerCase();
-  return <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-[10px] font-semibold", tones[key] ?? "bg-slate-100 text-slate-600", className)}>{children}</span>;
+const statusTones: Record<string, BadgeTone> = {
+  active: "emerald", approved: "emerald", passed: "emerald", complete: "emerald", "on track": "emerald", ready: "emerald",
+  "in review": "indigo", "in progress": "indigo",
+  "uat in progress": "sky", planning: "sky",
+  "impact assessment": "amber", "needs review": "amber", "changes requested": "amber", medium: "amber",
+  high: "rose", critical: "rose", "at risk": "rose", failed: "rose", blocked: "rose", rejected: "rose",
+  low: "slate", draft: "slate", "on hold": "slate", "not run": "slate",
+};
+
+export function toneForStatus(status: string): BadgeTone {
+  return statusTones[status.toLowerCase()] ?? "slate";
+}
+
+export function StatusBadge({ status, tone, children, className }: { status?: string; tone?: BadgeTone; children?: ReactNode; className?: string }) {
+  const label = children ?? status ?? "";
+  const resolved = tone ?? (status ? toneForStatus(status) : typeof label === "string" ? toneForStatus(label) : "slate");
+  return <span className={cn("inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-semibold", toneClasses[resolved], className)}>{label}</span>;
+}
+
+export function PriorityBadge({ priority }: { priority: string }) {
+  return <StatusBadge status={priority}>{priority}</StatusBadge>;
+}
+
+export function RiskBadge({ risk }: { risk: string }) {
+  return <StatusBadge status={risk}>{risk} risk</StatusBadge>;
 }
