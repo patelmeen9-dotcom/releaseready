@@ -35,11 +35,16 @@ function diagnostics(payload: Record<string, unknown>): void {
 }
 
 async function extractPdf(blob: Blob): Promise<ExtractedContent> {
-  const pdfjs = await import("pdfjs-dist");
-  pdfjs.GlobalWorkerOptions.workerSrc = new URL(
-    "pdfjs-dist/build/pdf.worker.min.mjs",
-    import.meta.url,
-  ).toString();
+  // Load PDF.js as a native ES module from public/, bypassing webpack:
+  // webpack re-bundling of pdfjs-dist's pre-bundled ESM throws
+  // "Object.defineProperty called on non-object" at import time in the
+  // Next.js client bundle. The files in public/pdfjs are copies of the
+  // installed pdfjs-dist build (same version); keep them in sync on upgrade.
+  const pdfjsModuleUrl: string = "/pdfjs/pdf.min.mjs";
+  const pdfjs = (await import(
+    /* webpackIgnore: true */ pdfjsModuleUrl
+  )) as typeof import("pdfjs-dist");
+  pdfjs.GlobalWorkerOptions.workerSrc = "/pdfjs/pdf.worker.min.mjs";
 
   let pdf;
   try {
@@ -201,6 +206,17 @@ export async function extractProjectDocument(
       extractedAt: new Date().toISOString(),
     };
   } catch (error) {
+    if (process.env.NODE_ENV !== "production") {
+      console.error("[ReleaseReady extraction] Full error:", {
+        filename: document.originalFilename,
+        documentType,
+        error,
+        name: error instanceof Error ? error.name : typeof error,
+        message: error instanceof Error ? error.message : String(error),
+        stack: error instanceof Error ? error.stack : undefined,
+      });
+    }
+
     final = {
       ...baseRecord(document, "FAILED"),
       error:

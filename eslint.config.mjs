@@ -7,7 +7,8 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts", "node_modules/**"] },
+  // public/pdfjs holds vendored pdfjs-dist build copies (see extraction-service).
+  { ignores: [".next/**", "out/**", "build/**", "next-env.d.ts", "node_modules/**", "public/pdfjs/**"] },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
 ];
 
