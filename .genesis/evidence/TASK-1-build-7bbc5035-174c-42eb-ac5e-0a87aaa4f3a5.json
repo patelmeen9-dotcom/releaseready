@@ -1,0 +1,30 @@
+{
+  "task": "TASK-1",
+  "gate": "build",
+  "kind": "command",
+  "attempt": "7bbc5035-174c-42eb-ac5e-0a87aaa4f3a5",
+  "command": "npm run build",
+  "started_at": "2026-12-30T02:12:38.579Z",
+  "observed_at": "2026-12-30T02:13:47.444Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\n> release-ready@0.1.0 build\n> next build\n\n   ▲ Next.js 15.5.29\n\n   Creating an optimized production build ...\n ✓ Compiled successfully in 9.8s\n   Linting and checking validity of types ...\n   Collecting page data ...\n   Generating static pages (0/10) ...\n   Generating static pages (2/10) \r\n   Generating static pages (4/10) \r\n   Generating static pages (7/10) \r\n ✓ Generating static pages (10/10)\n   Finalizing page optimization ...\n   Collecting build traces ...\n\nRoute (app)                                 Size  First Load JS\n┌ ○ /                                    4.93 kB         128 kB\n├ ○ /_not-found                            131 B         103 kB\n├ ƒ /api/health/persistence                131 B         103 kB\n├ ○ /change-requests                     7.03 kB         141 kB\n├ ƒ /change-requests/[requestId]         7.41 kB         141 kB\n├ ○ /impact-analysis                     7.32 kB         141 kB\n├ ○ /projects                            3.74 kB         142 kB\n├ ƒ /projects/[projectId]                2.69 kB         141 kB\n├ ○ /release-readiness                   5.48 kB         143 kB\n├ ○ /settings                            4.34 kB         135 kB\n├ ○ /uat                                  6.2 kB         140 kB\n└ ƒ /uat/[testId]                         5.3 kB         139 kB\n+ First Load JS shared by all             103 kB\n  ├ chunks/255-73938ce8a8eac1ad.js       46.6 kB\n  ├ chunks/4bd1b696-c023c6e3521b1417.js  54.2 kB\n  └ other shared chunks (total)             2 kB\n\n\n○  (Static)   prerendered as static content\nƒ  (Dynamic)  server-rendered on demand\n\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "58c290c097c3cf6269de2838fa1deb48a6b34eab",
+    "dirty": true
+  },
+  "source_hash": "ea9c8218ac778a3185026f942d8b2909e480f60fb8d1a6c21f3f42be22e7a21c",
+  "before_hash": "ea9c8218ac778a3185026f942d8b2909e480f60fb8d1a6c21f3f42be22e7a21c",
+  "config_hash": "c013b6d99cab1fe5fd6dd06f4b96ef0d6c58123dd8ca387da0eafadaa7c3debb",
+  "environment": {
+    "node": "v20.19.3",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "4037e73d740ecfd0c88832a4cbd94a0358a01d750549177acbfaa2f25209cfd2"
+}

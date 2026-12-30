@@ -1,0 +1,41 @@
+warning: in the working copy of 'README.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/change-requests/[requestId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/change-requests/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/globals.css', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/impact-analysis/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/layout.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/projects/[projectId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/projects/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/release-readiness/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/settings/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/uat/[testId]/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/app/uat/page.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/app-shell.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/page-heading.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/status-badge.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/uat-case-detail.tsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/ui/button.tsx', LF will be replaced by CRLF the next time Git touches it
+ README.md                                    |   72 [32m+[m[31m-[m
+ package-lock.json                            | 1099 [32m++++++++++++++++++++++++[m[31m--[m
+ package.json                                 |    4 [32m+[m[31m-[m
+ src/app/change-requests/[requestId]/page.tsx |  133 [32m+++[m[31m-[m
+ src/app/change-requests/page.tsx             |  187 [32m+++[m[31m--[m
+ src/app/globals.css                          |  122 [32m+[m[31m--[m
+ src/app/impact-analysis/page.tsx             |  162 [32m+++[m[31m-[m
+ src/app/layout.tsx                           |   12 [32m+[m[31m-[m
+ src/app/page.tsx                             |  186 [32m+++[m[31m--[m
+ src/app/projects/[projectId]/page.tsx        |   93 [32m++[m[31m-[m
+ src/app/projects/page.tsx                    |  149 [32m++[m[31m--[m
+ src/app/release-readiness/page.tsx           |  163 [32m+++[m[31m-[m
+ src/app/settings/page.tsx                    |  107 [32m++[m[31m-[m
+ src/app/uat/[testId]/page.tsx                |    7 [32m+[m[31m-[m
+ src/app/uat/page.tsx                         |  125 [32m++[m[31m-[m
+ src/components/app-shell.tsx                 |  229 [32m+++[m[31m---[m
+ src/components/dialog.tsx                    |   26 [31m-[m
+ src/components/page-heading.tsx              |    4 [32m+[m[31m-[m
+ src/components/status-badge.tsx              |   62 [32m+[m[31m-[m
+ src/components/uat-case-detail.tsx           |   87 [32m+[m[31m-[m
+ src/components/ui/button.tsx                 |   20 [32m+[m[31m-[m
+ src/lib/mock-data.ts                         |   90 [31m---[m
+ 22 files changed, 2324 insertions(+), 815 deletions(-)

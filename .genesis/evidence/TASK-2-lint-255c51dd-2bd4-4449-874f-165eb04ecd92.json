@@ -1,0 +1,30 @@
+{
+  "task": "TASK-2",
+  "gate": "lint",
+  "kind": "command",
+  "attempt": "255c51dd-2bd4-4449-874f-165eb04ecd92",
+  "command": "npm run lint",
+  "started_at": "2026-12-30T02:45:51.669Z",
+  "observed_at": "2026-12-30T02:46:03.599Z",
+  "exit_code": 0,
+  "signal": null,
+  "stdout": "\n> release-ready@0.1.0 lint\n> eslint .\n\n",
+  "stderr": "",
+  "failure": null,
+  "receipt": null,
+  "revision": {
+    "commit": "58c290c097c3cf6269de2838fa1deb48a6b34eab",
+    "dirty": true
+  },
+  "source_hash": "683f5654310c23f224c1b591fcba99e1eb0161aec8d734a518c3326a712b319e",
+  "before_hash": "683f5654310c23f224c1b591fcba99e1eb0161aec8d734a518c3326a712b319e",
+  "config_hash": "7c0f97dfc8e9672639d6763853f008094ea782d17ffa7092b794c1c7a451e820",
+  "environment": {
+    "node": "v20.19.3",
+    "platform": "win32",
+    "arch": "x64",
+    "verifier": "1adde5ccac938552d9c999ec62ea00f0277b3842bc4a48f005fb9424b6e6a40e",
+    "variables": {}
+  },
+  "hash": "7db0e6e565359ba006b3dfb844553872c5bd38ac170cf0f40dd43d5c0f3b0bab"
+}

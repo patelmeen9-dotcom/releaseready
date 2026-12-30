@@ -13,6 +13,7 @@ import { Select } from "@/components/ui/select";
 import { Dialog, ConfirmDialog } from "@/components/ui/dialog";
 import { FormField } from "@/components/form-fields";
 import { EmptyState } from "@/components/states";
+import { ProjectDocuments } from "@/components/project-documents";
 import { useData } from "@/lib/data/store";
 import { calculateReadiness } from "@/lib/data/calculations";
 import { formatDate } from "@/lib/format";
@@ -58,6 +59,7 @@ export default function ProjectDetailsPage() {
             <div className="flex items-center justify-between border-b border-slate-100 px-5 py-4"><div><h2 className="text-sm font-semibold text-slate-900">Change requests</h2><p className="mt-0.5 text-xs text-slate-500">Requests linked to this project</p></div><span className="rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-600">{projectRequests.length} total</span></div>
             {projectRequests.length ? <div className="divide-y divide-slate-100">{projectRequests.map((r) => <Link key={r.id} href={`/change-requests/${r.id}`} className="flex items-center justify-between gap-3 px-5 py-4 hover:bg-slate-50"><span className="min-w-0"><span className="block text-xs font-semibold text-indigo-700">{r.id}</span><span className="mt-1 block truncate text-xs font-medium text-slate-800">{r.title}</span></span><span className="flex shrink-0 items-center gap-3"><StatusBadge status={r.status} /><ArrowRight size={14} className="text-slate-400" /></span></Link>)}</div> : <EmptyState title="No change requests yet" description="Create a change request for this project to get started." />}
           </section>
+          <ProjectDocuments projectId={project.id} />
           <section className="overflow-hidden rounded-lg border border-slate-200 bg-white">
             <div className="border-b border-slate-100 px-5 py-4"><h2 className="text-sm font-semibold text-slate-900">Releases</h2><p className="mt-0.5 text-xs text-slate-500">Planned releases for this project</p></div>
             {projectReleases.length ? <div className="divide-y divide-slate-100">{projectReleases.map((r) => { const readiness = calculateReadiness(data, r); return <Link key={r.id} href="/release-readiness" className="flex items-center justify-between gap-3 px-5 py-4 hover:bg-slate-50"><span><span className="block text-xs font-semibold text-slate-800">Version {r.version}</span><span className="mt-1 block text-xs text-slate-500">Planned {formatDate(r.plannedDate)} · {readiness.score}% ready</span></span><StatusBadge status={readiness.status} /></Link>; })}</div> : <EmptyState title="No releases yet" description="Releases for this project will appear here." />}
