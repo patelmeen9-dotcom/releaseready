@@ -10,6 +10,23 @@ export interface ServerEnv {
   uploadMaxFileSizeBytes: number;
 }
 
+/**
+ * Database configuration is independent of Blob configuration:
+ * Neon persistence must work when no Blob token is configured
+ * (originals remain in IndexedDB for now). Throws naming only
+ * DATABASE_URL; the value is never printed or returned.
+ */
+export function getDatabaseUrl(): string {
+  const databaseUrl = process.env.DATABASE_URL;
+  if (!databaseUrl) {
+    throw new Error(
+      "Missing required environment variable: DATABASE_URL. " +
+        "Copy .env.example to .env.local and fill it in (see docs/persistence.md).",
+    );
+  }
+  return databaseUrl;
+}
+
 const DEFAULT_MAX_FILE_SIZE_BYTES = 10 * 1024 * 1024; // 10 MiB
 
 let cached: ServerEnv | null = null;

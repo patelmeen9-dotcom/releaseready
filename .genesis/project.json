@@ -9,7 +9,7 @@
     "non_goals": [],
     "trust_boundary": "local repository",
     "created_at": "2026-12-29T17:47:14.300Z",
-    "updated_at": "2026-12-30T03:33:16.195Z"
+    "updated_at": "2026-12-31T03:42:36.843Z"
   },
   "policy": {
     "ponytail": "full",
@@ -685,11 +685,11 @@
     }
   },
   "checkpoint": {
-    "at": "2026-12-30T03:33:15.888Z",
+    "at": "2026-12-31T03:42:32.268Z",
     "revision": {
-      "commit": "58c290c097c3cf6269de2838fa1deb48a6b34eab",
+      "commit": "930cc88b490c7f714df9961e9e3e64f3f6e31eff",
       "dirty": true,
-      "source_hash": "458fca8e17cb4fc8ddc55c815bf0082555960d05aa8bcf7f92063bdb542b0f05"
+      "source_hash": "57d18478b20615dd971540abd59436065eca571f5c6ae45e097c4296a56f074e"
     },
     "active_task": "TASK-3",
     "next_action": "User manual verification of Phase 2, human independent review, then Phase 3 separately authorised"
